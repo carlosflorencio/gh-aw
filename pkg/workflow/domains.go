@@ -142,6 +142,20 @@ var AntigravityDefaultDomains = []string{
 // Deprecated: Use AntigravityDefaultDomains. Kept for backward compatibility.
 var GeminiDefaultDomains = AntigravityDefaultDomains
 
+// AuggieDefaultDomains are the default domains required for the Augment Code Auggie CLI
+// to authenticate (session JSON in AUGMENT_SESSION_AUTH) and reach Augment's hosted
+// inference / tooling endpoints.
+var AuggieDefaultDomains = []string{
+	"*.augmentcode.com",
+	"api.augmentcode.com",
+	"auth.augmentcode.com",
+	"d3.augmentcode.com",
+	"github.com",
+	"host.docker.internal",
+	"raw.githubusercontent.com",
+	"registry.npmjs.org",
+}
+
 // PiBaseDefaultDomains are the base domains required for the Pi CLI to operate,
 // independent of the chosen LLM provider. When a model uses provider/model format,
 // provider-specific API domains are added on top via GetDefaultDomainsForEngine.
@@ -751,6 +765,7 @@ var engineDefaultDomains = map[constants.EngineName][]string{
 	constants.CodexEngine:       CodexDefaultDomains,
 	constants.GeminiEngine:      GeminiDefaultDomains,
 	constants.AntigravityEngine: AntigravityDefaultDomains,
+	constants.AuggieEngine:      AuggieDefaultDomains,
 }
 
 // GetDefaultDomainsForEngine returns the engine's default required domains.
@@ -960,7 +975,7 @@ func (c *Compiler) computeAllowedDomainsForSanitization(data *WorkflowData) (str
 	engine := constants.EngineName(engineID)
 	switch engine {
 	case constants.CopilotEngine, constants.CodexEngine, constants.ClaudeEngine, constants.GeminiEngine, constants.AntigravityEngine,
-		constants.PiEngine, constants.OpenCodeEngine, constants.CrushEngine:
+		constants.PiEngine, constants.OpenCodeEngine, constants.CrushEngine, constants.AuggieEngine:
 		model := ""
 		if data.EngineConfig != nil {
 			model = data.EngineConfig.Model
